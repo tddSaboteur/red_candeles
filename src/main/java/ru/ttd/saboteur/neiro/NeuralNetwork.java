@@ -1,7 +1,20 @@
 package ru.ttd.saboteur.neiro;
 
-public class NeuralNetwork {
-    public void addLayer(PerceptronLayer perceptronLayer) {
+import java.util.ArrayList;
+import java.util.List;
 
+public class NeuralNetwork {
+
+    List<PerceptronLayer> perceptronLayers = new ArrayList<>();
+    public void addLayer(PerceptronLayer perceptronLayer) {
+        perceptronLayers.add(perceptronLayer);
+    }
+
+    public double[] forward(double[] input) {
+        double[] result = input;
+        for (PerceptronLayer layer: perceptronLayers){
+            result = layer.calculate(result);
+        }
+        return result;
     }
 }

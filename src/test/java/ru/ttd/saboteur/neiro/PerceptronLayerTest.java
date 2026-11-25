@@ -7,8 +7,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.ttd.saboteur.neiro.activation.PerceptronFactory;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -46,10 +45,14 @@ public class PerceptronLayerTest {
         double learningRate = 0.01;
         when(perceptronFactory.createPerceptron()).thenReturn(perceptron);
 
-        perceptronLayer.updateWeights(dataSet,error, learningRate);
+        perceptronLayer.updateWeights(error, learningRate);
         verify(perceptron).updateWeights(dataSet,error[0],learningRate);
         verify(perceptron).updateWeights(dataSet,error[1],learningRate);
         verify(perceptron).updateWeights(dataSet,error[2],learningRate);
 
+    }
+    @Test
+    void updateWeights_whenCalculateMethodHasNotBeenCalled_shouldReturnAnError(){
+       assertThrows(UpdateWeightsException,()->perceptronLayer.updateWeights(null, 0));
     }
 }

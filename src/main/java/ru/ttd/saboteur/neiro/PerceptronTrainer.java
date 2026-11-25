@@ -11,11 +11,11 @@ public class PerceptronTrainer {
         this.learningRate = learningRate;
     }
 
-    public void train(PerceptronLayer perceptron, DataSet dataset) {
+    public void train(PerceptronLayer perceptronLayer, DataSet dataset) {
 
         for (int i = 0; i < epoch; i++) {
 
-            double meanError = oneTry(dataset.inputs(), dataset.actual(), perceptron) / dataset.actual().length;
+            double meanError = oneTry(dataset.inputs(), dataset.actual(), perceptronLayer) / dataset.actual().length;
 
             if (i % 200 == 0) {
                 System.out.println("epoch:" + i + " ERROR:" + meanError);
@@ -28,14 +28,14 @@ public class PerceptronTrainer {
         }
     }
 
-    private double oneTry(double[][] dataset, double[][] actual, PerceptronLayer perceptron) {
+    private double oneTry(double[][] dataset, double[][] actual, PerceptronLayer perceptronLayer) {
         double symError = 0;
         for (int i = 0; i < dataset.length; i++) {
             double[] data = dataset[i];
-            double[] result = perceptron.calculate(data);
+            double[] result = perceptronLayer.calculate(data);
             double[] error = calculateErrors(result, actual[i]);
             symError += symError(error);
-            perceptron.updateWeights(data, error, learningRate);
+            perceptronLayer.updateWeights(error, learningRate);
         }
         return symError;
     }

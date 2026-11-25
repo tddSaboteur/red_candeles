@@ -31,4 +31,11 @@ public class NeuralNetworkTest {
         double[] result = neuralNetwork.forward(input);
         assertEquals(result,output);
     }
+    @Test
+    void backwardTest(){
+        double[] actual = {2,45,6,7};
+        neuralNetwork.addLayer(perceptronLayer);
+        neuralNetwork.addLayer(perceptronLayer2);
+        //neuralNetwork.backward(actual);
+    }
 }

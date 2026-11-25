@@ -5,7 +5,7 @@ import ru.ttd.saboteur.neiro.activation.PerceptronFactory;
 public class PerceptronLayer {
     private final int countPerceptron;
     private final PerceptronFactory perceptronFactory;
-
+    private double[] lastDataSet;
     private Perceptron[] perceptrons;
 
     public PerceptronLayer(int countPerceptron, PerceptronFactory perceptronFactory) {
@@ -21,14 +21,14 @@ public class PerceptronLayer {
         for (int i = 0; i < result.length; i++) {
             result[i] = perceptrons[i].calculate(dataSet);
         }
-
+        lastDataSet = dataSet;
         return result;
     }
 
-    public void updateWeights(double[] dataSet, double[] error, double learningRate) {
+    public void updateWeights(double[] error, double learningRate) {
         initPerceptronArray();
         for (int i = 0; i < perceptrons.length; i++) {
-            perceptrons[i].updateWeights(dataSet, error[i], learningRate);
+            perceptrons[i].updateWeights(lastDataSet, error[i], learningRate);
         }
     }
 

@@ -48,12 +48,12 @@ public class PerceptronTrainerTest {
         };
 
         when(perceptron.calculate(any())).thenReturn(RESULT_CALCULATE);
-        doNothing().when(perceptron).updateWeights(any(), eq(RESULT_CALCULATE), eq(learningRate));
+        doNothing().when(perceptron).updateWeights( eq(RESULT_CALCULATE), eq(learningRate));
 
 
         trainer.train(perceptron, new DataSet(dataset, actual));
 
-        verify(perceptron, times(epoch * actual.length)).updateWeights(any(), eq(RESULT_CALCULATE), eq(learningRate));
+        verify(perceptron, times(epoch * actual.length)).updateWeights( eq(RESULT_CALCULATE), eq(learningRate));
         verify(perceptron, times(epoch * actual.length)).calculate(any());
 
     }
@@ -68,11 +68,11 @@ public class PerceptronTrainerTest {
 
         when(perceptron.calculate(any())).thenReturn(RESULT_CALCULATE);
 
-        doNothing().when(perceptron).updateWeights(any(), eq(RESULT_CALCULATE), eq(learningRate));
+        doNothing().when(perceptron).updateWeights( eq(RESULT_CALCULATE), eq(learningRate));
 
         trainer.train(perceptron, new DataSet(dataset, actual));
 
-        verify(perceptron, times(epoch * actual.length)).updateWeights(any(), any(), eq(learningRate));
+        verify(perceptron, times(epoch * actual.length)).updateWeights( any(), eq(learningRate));
     }
 
 }

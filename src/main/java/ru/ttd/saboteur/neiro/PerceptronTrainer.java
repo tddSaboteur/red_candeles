@@ -1,5 +1,7 @@
 package ru.ttd.saboteur.neiro;
 
+import ru.ttd.saboteur.neiro.extention.UpdateWeightsException;
+
 public class PerceptronTrainer {
     private final int epoch;
     private final double accuracy;
@@ -11,7 +13,7 @@ public class PerceptronTrainer {
         this.learningRate = learningRate;
     }
 
-    public void train(PerceptronLayer perceptronLayer, DataSet dataset) {
+    public void train(PerceptronLayer perceptronLayer, DataSet dataset) throws UpdateWeightsException {
 
         for (int i = 0; i < epoch; i++) {
 
@@ -28,7 +30,7 @@ public class PerceptronTrainer {
         }
     }
 
-    private double oneTry(double[][] dataset, double[][] actual, PerceptronLayer perceptronLayer) {
+    private double oneTry(double[][] dataset, double[][] actual, PerceptronLayer perceptronLayer) throws UpdateWeightsException {
         double symError = 0;
         for (int i = 0; i < dataset.length; i++) {
             double[] data = dataset[i];

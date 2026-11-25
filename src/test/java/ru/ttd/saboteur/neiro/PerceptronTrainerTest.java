@@ -7,6 +7,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.ttd.saboteur.neiro.activation.ReluActivationFunction;
 import ru.ttd.saboteur.neiro.activation.SigmoidActivationFunctionImpl;
+import ru.ttd.saboteur.neiro.extention.UpdateWeightsException;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -58,7 +59,7 @@ public class PerceptronTrainerTest {
 
     }
     @Test
-    void train_whenAccuracyIsSufficient_mustFinishTrain(){
+    void train_whenAccuracyIsSufficient_mustFinishTrain() {
         double[][] dataset = {
                 {1, 1},
                 {1, 0},

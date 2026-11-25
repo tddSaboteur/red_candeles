@@ -1,6 +1,7 @@
 package ru.ttd.saboteur.neiro;
 
 import ru.ttd.saboteur.neiro.activation.PerceptronFactory;
+import ru.ttd.saboteur.neiro.extention.UpdateWeightsException;
 
 public class PerceptronLayer {
     private final int countPerceptron;
@@ -25,7 +26,10 @@ public class PerceptronLayer {
         return result;
     }
 
-    public void updateWeights(double[] error, double learningRate) {
+    public void updateWeights(double[] error, double learningRate) throws UpdateWeightsException {
+        if (lastDataSet == null){
+            throw new UpdateWeightsException("Мевозможно обновить веса нейросети, вычисления не производились!");
+        }
         initPerceptronArray();
         for (int i = 0; i < perceptrons.length; i++) {
             perceptrons[i].updateWeights(lastDataSet, error[i], learningRate);

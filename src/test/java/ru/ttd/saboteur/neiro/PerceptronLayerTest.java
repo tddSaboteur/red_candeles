@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.ttd.saboteur.neiro.activation.PerceptronFactory;
+import ru.ttd.saboteur.neiro.extention.UpdateWeightsException;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -40,11 +41,11 @@ public class PerceptronLayerTest {
     }
 
     @Test
-    void updateWeights(){
+    void updateWeights() throws UpdateWeightsException {
         double[] error = {1,2,3};
         double learningRate = 0.01;
         when(perceptronFactory.createPerceptron()).thenReturn(perceptron);
-
+        perceptronLayer.calculate(dataSet);
         perceptronLayer.updateWeights(error, learningRate);
         verify(perceptron).updateWeights(dataSet,error[0],learningRate);
         verify(perceptron).updateWeights(dataSet,error[1],learningRate);
@@ -53,6 +54,7 @@ public class PerceptronLayerTest {
     }
     @Test
     void updateWeights_whenCalculateMethodHasNotBeenCalled_shouldReturnAnError(){
-       assertThrows(UpdateWeightsException,()->perceptronLayer.updateWeights(null, 0));
+        double[] error = {1,2,3};
+        assertThrows(UpdateWeightsException.class,()->perceptronLayer.updateWeights(error, 0));
     }
 }

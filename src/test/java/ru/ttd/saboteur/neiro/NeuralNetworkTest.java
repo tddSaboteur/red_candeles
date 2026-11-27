@@ -6,9 +6,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyDouble;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class NeuralNetworkTest {
+    public static final double LEARNING_RATE = 3.0;
     NeuralNetwork neuralNetwork = new NeuralNetwork();
     @Mock
     PerceptronLayer perceptronLayer;
@@ -34,8 +37,11 @@ public class NeuralNetworkTest {
     @Test
     void backwardTest(){
         double[] actual = {2,45,6,7};
+        double[] error = {};
         neuralNetwork.addLayer(perceptronLayer);
         neuralNetwork.addLayer(perceptronLayer2);
-        //neuralNetwork.backward(actual);
+        doNothing().when(perceptronLayer).updateWeights(error, LEARNING_RATE);
+        doNothing().when(perceptronLayer2).updateWeights(error, LEARNING_RATE);
+        neuralNetwork.backward(actual);
     }
 }

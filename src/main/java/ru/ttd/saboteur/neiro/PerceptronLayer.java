@@ -7,6 +7,7 @@ public class PerceptronLayer {
     private final int countPerceptron;
     private final PerceptronFactory perceptronFactory;
     private double[] lastDataSet;
+    private double[] laseResult;
     private Perceptron[] perceptrons;
 
     public PerceptronLayer(int countPerceptron, PerceptronFactory perceptronFactory) {
@@ -22,15 +23,17 @@ public class PerceptronLayer {
         for (int i = 0; i < result.length; i++) {
             result[i] = perceptrons[i].calculate(dataSet);
         }
+        laseResult = result;
         lastDataSet = dataSet;
         return result;
     }
 
-    public void updateWeights(double[] error, double learningRate) throws UpdateWeightsException {
+    public void updateWeights(double[] actual, double learningRate) throws UpdateWeightsException {
         if (lastDataSet == null){
             throw new UpdateWeightsException("Мевозможно обновить веса нейросети, вычисления не производились!");
         }
         initPerceptronArray();
+        double[] error = calculateErrors(actual);
         for (int i = 0; i < perceptrons.length; i++) {
             perceptrons[i].updateWeights(lastDataSet, error[i], learningRate);
         }
@@ -43,5 +46,13 @@ public class PerceptronLayer {
                 perceptrons[i] = perceptronFactory.createPerceptron();
             }
         }
+    }
+
+    public double[] calculateErrors( double[] actual) {
+        double[] result = new double[actual.length];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = actual[i] - laseResult[i];
+        }
+        return result;
     }
 }

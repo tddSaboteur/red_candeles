@@ -49,6 +49,8 @@ public class PerceptronTrainerTest {
         };
 
         when(perceptron.calculate(any())).thenReturn(RESULT_CALCULATE);
+        when(perceptron.calculateErrors(any())).thenReturn(RESULT_CALCULATE);
+
         doNothing().when(perceptron).updateWeights( eq(RESULT_CALCULATE), eq(learningRate));
 
 
@@ -68,6 +70,7 @@ public class PerceptronTrainerTest {
         };
 
         when(perceptron.calculate(any())).thenReturn(RESULT_CALCULATE);
+        when(perceptron.calculateErrors(any())).thenReturn(RESULT_CALCULATE);
 
         doNothing().when(perceptron).updateWeights( eq(RESULT_CALCULATE), eq(learningRate));
 

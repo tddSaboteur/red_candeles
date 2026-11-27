@@ -42,19 +42,30 @@ public class PerceptronLayerTest {
 
     @Test
     void updateWeights() throws UpdateWeightsException {
-        double[] error = {1,2,3};
+        double[] actual = {1,2,3};
         double learningRate = 0.01;
         when(perceptronFactory.createPerceptron()).thenReturn(perceptron);
         perceptronLayer.calculate(dataSet);
-        perceptronLayer.updateWeights(error, learningRate);
-        verify(perceptron).updateWeights(dataSet,error[0],learningRate);
-        verify(perceptron).updateWeights(dataSet,error[1],learningRate);
-        verify(perceptron).updateWeights(dataSet,error[2],learningRate);
+        perceptronLayer.updateWeights(actual, learningRate);
+        verify(perceptron).updateWeights(dataSet,actual[0],learningRate);
+        verify(perceptron).updateWeights(dataSet,actual[1],learningRate);
+        verify(perceptron).updateWeights(dataSet,actual[2],learningRate);
 
     }
     @Test
     void updateWeights_whenCalculateMethodHasNotBeenCalled_shouldReturnAnError(){
-        double[] error = {1,2,3};
-        assertThrows(UpdateWeightsException.class,()->perceptronLayer.updateWeights(error, 0));
+        double[] actual = {1,2,3};
+        assertThrows(UpdateWeightsException.class,()->perceptronLayer.updateWeights(actual, 0));
+    }
+    @Test
+    void calculateErrorTets(){
+        double [] actual = {0,1,2};
+        double [] errorActual = {-1,0,1};
+        when(perceptron.calculate(any())).thenReturn(1.0);
+        when(perceptronFactory.createPerceptron()).thenReturn(perceptron);
+        perceptronLayer.calculate(dataSet);
+
+        double[] error = perceptronLayer.calculateErrors(actual);
+        assertArrayEquals(errorActual,error);
     }
 }

@@ -35,7 +35,7 @@ public class PerceptronTrainer {
         for (int i = 0; i < dataset.length; i++) {
             double[] data = dataset[i];
             double[] result = perceptronLayer.calculate(data);
-            double[] error = calculateErrors(result, actual[i]);
+            double[] error = perceptronLayer.calculateErrors(actual[i]);
             symError += symError(error);
             perceptronLayer.updateWeights(error, learningRate);
         }
@@ -48,13 +48,5 @@ public class PerceptronTrainer {
             errorSym += Math.abs(error);
         }
         return errorSym;
-    }
-
-    private double[] calculateErrors(double[] calculated, double[] actual) {
-        double[] result = new double[actual.length];
-        for (int i = 0; i < result.length; i++) {
-            result[i] = actual[i] - calculated[i];
-        }
-        return result;
     }
 }

@@ -1,11 +1,13 @@
 package ru.ttd.saboteur.neiro;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
@@ -37,11 +39,9 @@ public class NeuralNetworkTest {
     @Test
     void backwardTest(){
         double[] actual = {2,45,6,7};
-        double[] error = {};
         neuralNetwork.addLayer(perceptronLayer);
         neuralNetwork.addLayer(perceptronLayer2);
-        doNothing().when(perceptronLayer).updateWeights(error, LEARNING_RATE);
-        doNothing().when(perceptronLayer2).updateWeights(error, LEARNING_RATE);
+        doNothing().when(perceptronLayer2).updateWeights(actual, LEARNING_RATE);
         neuralNetwork.backward(actual);
     }
 }

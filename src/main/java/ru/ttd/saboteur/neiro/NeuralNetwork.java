@@ -18,7 +18,9 @@ public class NeuralNetwork {
         return result;
     }
 
-    public void backward() {
-
+    public void backward(double[] actual,double[] output) {
+        for (int i = perceptronLayers.size()-1; i>=0; i--){
+            perceptronLayers.get(i).bacward(actual,output);
+        }
     }
 }

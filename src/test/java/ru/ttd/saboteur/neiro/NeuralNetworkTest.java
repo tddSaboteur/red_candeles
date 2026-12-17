@@ -6,6 +6,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class NeuralNetworkTest {
@@ -14,6 +15,9 @@ public class NeuralNetworkTest {
     PerceptronLayer perceptronLayer;
     @Mock
     PerceptronLayer perceptronLayer2;
+    double[] output1 = {4,5,6,7};
+    double[] output = {32.546,65,0,1};
+
     @Test
     void forwardTest(){
         //perceptronLayer = new PerceptronLayer(10,new PerceptronFactory(30,new WeightGenerator(),new ReluActivationFunction()));
@@ -30,5 +34,16 @@ public class NeuralNetworkTest {
 
         double[] result = neuralNetwork.forward(input);
         assertEquals(result,output);
+    }
+    @Test
+    void backward(){
+        double[] actualArray = {1,2,4,67,3};
+        double[] backwardActual = {10.2,454,6,5};
+
+        when(perceptronLayer2.bacward(actualArray,output1)).thenReturn(backwardActual);
+        when(perceptronLayer.bacward(backwardActual,output)).thenReturn(any());
+
+        neuralNetwork.backeward();
+
     }
 }

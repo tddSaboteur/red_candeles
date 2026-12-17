@@ -17,4 +17,8 @@ public class NeuralNetwork {
         }
         return result;
     }
+
+    public void backward() {
+
+    }
 }

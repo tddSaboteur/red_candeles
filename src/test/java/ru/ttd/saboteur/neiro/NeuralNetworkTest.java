@@ -43,7 +43,7 @@ public class NeuralNetworkTest {
         when(perceptronLayer2.bacward(actualArray,output1)).thenReturn(backwardActual);
         when(perceptronLayer.bacward(backwardActual,output)).thenReturn(any());
 
-        neuralNetwork.backeward();
+        neuralNetwork.backward();
 
     }
 }

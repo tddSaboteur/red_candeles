@@ -40,4 +40,8 @@ public class PerceptronLayer {
             }
         }
     }
+
+    public double[] bacward(double[] actualArray, double[] output) {
+        return null;
+    }
 }

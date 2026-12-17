@@ -41,7 +41,7 @@ public class NeuralNetworkTest {
         double[] backwardActual = {10.2,454,6,5};
 
         when(perceptronLayer2.bacward(actualArray,output1)).thenReturn(backwardActual);
-//        when(perceptronLayer.bacward(backwardActual,output)).thenReturn(any());
+        when(perceptronLayer.bacward(backwardActual,output)).thenReturn(any());
 
         neuralNetwork.addLayer(perceptronLayer);
         neuralNetwork.addLayer(perceptronLayer2);

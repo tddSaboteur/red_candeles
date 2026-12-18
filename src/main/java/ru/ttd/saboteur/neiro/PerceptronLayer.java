@@ -41,7 +41,7 @@ public class PerceptronLayer {
         }
     }
 
-    public double[] bacward(double[] actualArray, double[] output) {
+    public double[] backward(double[] actualArray) {
         return null;
     }
 }

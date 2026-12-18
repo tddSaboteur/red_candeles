@@ -40,13 +40,13 @@ public class NeuralNetworkTest {
         double[] actualArray = {1,2,4,67,3};
         double[] backwardActual = {10.2,454,6,5};
 
-        when(perceptronLayer2.bacward(actualArray,output1)).thenReturn(backwardActual);
-        when(perceptronLayer.bacward(backwardActual,output)).thenReturn(any());
+        when(perceptronLayer2.backward(actualArray)).thenReturn(backwardActual);
+        when(perceptronLayer.backward(backwardActual)).thenReturn(any());
 
         neuralNetwork.addLayer(perceptronLayer);
         neuralNetwork.addLayer(perceptronLayer2);
 
-        neuralNetwork.backward(actualArray,output1);
+        neuralNetwork.backward(actualArray);
 
     }
 }

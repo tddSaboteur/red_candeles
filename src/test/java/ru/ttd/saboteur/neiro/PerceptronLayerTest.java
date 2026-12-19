@@ -20,6 +20,11 @@ public class PerceptronLayerTest {
     PerceptronFactory perceptronFactory;
     @Mock
     Perceptron perceptron;
+    @Mock
+    Perceptron perceptron1;
+    @Mock
+    Perceptron perceptron2;
+
     double[] dataSet = {1, 2, 1, 2, 1, 2};
 
     @BeforeEach
@@ -51,5 +56,27 @@ public class PerceptronLayerTest {
         verify(perceptron).updateWeights(dataSet,error[1],learningRate);
         verify(perceptron).updateWeights(dataSet,error[2],learningRate);
 
+    }
+    @Test
+    void backward(){
+
+        double[] actual = {1,4,5};
+
+        double[] expected1 ={2,34,5};
+        double[] expected2 ={1,-1,0};
+        double[] expected3 ={4,3,1};
+
+        double[] actualResult = {7,36,6};
+
+        when(perceptronFactory.createPerceptron()).thenReturn(perceptron);
+        when(perceptronFactory.createPerceptron()).thenReturn(perceptron1);
+        when(perceptronFactory.createPerceptron()).thenReturn(perceptron2);
+
+        when(perceptron.backward(actual[0])).thenReturn(expected1);
+        when(perceptron.backward(actual[1])).thenReturn(expected2);
+        when(perceptron.backward(actual[2])).thenReturn(expected3);
+
+        double[] result = perceptronLayer.backward(actual);
+        assertArrayEquals(result, actualResult);
     }
 }

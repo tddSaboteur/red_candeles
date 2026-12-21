@@ -93,8 +93,8 @@ public class PerceptronTest {
         when(activationFunction.derivative(anyDouble())).thenReturn(deriv);
 
         perceptron.initWeights(inputs.length);
-
-        perceptron.updateWeights(inputs, error, learningRate);
+        perceptron.calculate(inputs);
+        perceptron.updateWeights( error, learningRate);
 
         double[] expectedWeights = {expectedBias,expectedW1, expectedW2};
         assertArrayEquals(expectedWeights, perceptron.getWeights());

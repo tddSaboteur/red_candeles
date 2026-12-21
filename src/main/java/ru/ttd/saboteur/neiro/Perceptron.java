@@ -7,6 +7,7 @@ public class Perceptron {
     private double[] weight;
     private static final double bias = 1;
     private Double z;
+    private double[] lastInputs;
     private final WeightGenerator weightGenerator;
     private final ActivationFunction activationFunction;
 
@@ -31,6 +32,7 @@ public class Perceptron {
     }
 
     public double calculate(double[] signals) {
+        lastInputs = signals;
         double summ = calculateSignals(signals);
         return activationFunction.activate(summ);
     }
@@ -45,12 +47,12 @@ public class Perceptron {
         return summ;
     }
 
-    public void updateWeights(double[] inputs, double error, double learningRate) {
-        double deltaWeight = error * learningRate * activationFunction.derivative(calculateSignals(inputs));
+    public void updateWeights(double error, double learningRate) {
+        double deltaWeight = error * learningRate * activationFunction.derivative(z);
         weight[0] += deltaWeight * bias;
 
-        for (int i = 0; i < inputs.length; i++) {
-            weight[i+1] += deltaWeight * inputs[i];
+        for (int i = 0; i < lastInputs.length; i++) {
+            weight[i+1] += deltaWeight * lastInputs[i];
         }
     }
 

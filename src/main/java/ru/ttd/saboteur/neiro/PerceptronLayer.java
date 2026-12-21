@@ -29,7 +29,7 @@ public class PerceptronLayer {
     public void updateWeights(double[] dataSet, double[] error, double learningRate) {
         initPerceptronArray();
         for (int i = 0; i < perceptrons.length; i++) {
-            perceptrons[i].updateWeights(dataSet, error[i], learningRate);
+            perceptrons[i].updateWeights(error[i], learningRate);
         }
     }
 

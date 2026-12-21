@@ -128,4 +128,26 @@ public class PerceptronTest {
         double [] res = perceptron.backward(0);
         assertEquals(countSignal, res.length);
     }
+
+    @Test
+    void backwardTest_outputValueMustMachTargetValue() throws BackwardError {
+        double[] imputs = {1,2,3};
+        double[] actuals = {9,0,-18};
+
+        when(weightGenerator.getRandomValue()).thenReturn(0.0) // bias
+                .thenReturn(0.5)
+                .thenReturn(0.0)
+                .thenReturn(-1.0);
+
+        when(activationFunction.derivative(-2.5)).thenReturn(9.0);
+
+
+        perceptron.initWeights(3);
+
+        perceptron.calculate(imputs);
+
+        double[] result = perceptron.backward(2);
+        assertArrayEquals(result,actuals);
+
+    }
 }

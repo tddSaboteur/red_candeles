@@ -103,4 +103,20 @@ public class PerceptronTest {
     void backwardTest_whenIsNoForward_shouldReturnError(){
         assertThrows(BackwardError.class,()->perceptron.backward(0));
     }
+    @Test
+    void backwardTest_whenIsForward_derivativeShouldGetWeightSumZ() throws BackwardError {
+        double actualWeightSum = 9.0;
+        when(weightGenerator.getRandomValue()).thenReturn(1.0);
+        when(activationFunction.activate(anyDouble())).thenReturn(1.0);
+        when(activationFunction.derivative(actualWeightSum)).thenReturn(9.0);
+
+
+        perceptron.initWeights(3);
+
+        perceptron.calculate(new double[]{1,3,4});
+
+        perceptron.backward(1);
+
+        verify(activationFunction).derivative(eq(actualWeightSum));
+    }
 }

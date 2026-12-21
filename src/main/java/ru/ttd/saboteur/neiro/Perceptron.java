@@ -41,6 +41,7 @@ public class Perceptron {
         for (int i = 0; i < signals.length; i++) {
             summ += signals[i] * weight[i + 1];
         }
+        z = summ;
         return summ;
     }
 
@@ -57,6 +58,7 @@ public class Perceptron {
         if (z == null){
             throw new BackwardError("Обратный проход возможен только после прямого!");
         }
+        double delta = activationFunction.derivative(z);
         return null;
     }
 }

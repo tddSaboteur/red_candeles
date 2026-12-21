@@ -62,7 +62,7 @@ public class PerceptronLayerTest {
     @Test
     void backward() throws BackwardError {
 
-        double[] actual = {1, 4, 5};
+        double[] deltaError = {1, 4, 5};
 
         double[] expected1 = {2, 34, 5};
         double[] expected2 = {1, -1, 0};
@@ -74,11 +74,11 @@ public class PerceptronLayerTest {
                 .thenReturn(perceptron1)
                 .thenReturn(perceptron2);
 
-        when(perceptron.backward(eq(actual[0]))).thenReturn(expected1);
-        when(perceptron1.backward(eq(actual[1]))).thenReturn(expected2);
-        when(perceptron2.backward(eq(actual[2]))).thenReturn(expected3);
+        when(perceptron.backward(eq(deltaError[0]))).thenReturn(expected1);
+        when(perceptron1.backward(eq(deltaError[1]))).thenReturn(expected2);
+        when(perceptron2.backward(eq(deltaError[2]))).thenReturn(expected3);
 
-        double[] result = perceptronLayer.backward(actual);
+        double[] result = perceptronLayer.backward(deltaError);
         assertArrayEquals(result, actualResult);
     }
 }

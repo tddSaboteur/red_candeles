@@ -20,10 +20,21 @@ public class NeuralNetwork {
         return result;
     }
 
-    public void backward(double[] actual) throws BackwardError {
-        double[] previousActual = actual;
+    public void backward(double[] actual, double[] output) throws BackwardError {
+
+        double[] errorDelta = calculateErrorDelta(actual,output);
+
+
         for (int i = perceptronLayers.size()-1; i>=0; i--){
-            previousActual = perceptronLayers.get(i).backward(previousActual);
+            errorDelta = perceptronLayers.get(i).backward(errorDelta);
         }
+    }
+    private double[] calculateErrorDelta(double[] actual, double[] output){
+        double[] errorDelta = new double[actual.length];
+
+        for (int i = 0; i < actual.length; i++) {
+            errorDelta[i] = actual[i] - output[i];
+        }
+        return errorDelta;
     }
 }

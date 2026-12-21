@@ -26,7 +26,7 @@ public class NeuralNetworkTest {
 
         double[] input = new double[]{1,2,3,4,5};
         double[] output1 = {4,5,6,7};
-        double[] output = {32.546,65,0,1};
+
         when(perceptronLayer.calculate(input)).thenReturn(output1);
         when(perceptronLayer2.calculate(output1)).thenReturn(output);
 
@@ -38,16 +38,20 @@ public class NeuralNetworkTest {
     }
     @Test
     void backward() throws BackwardError {
-        double[] actualArray = {1,2,4,67,3};
+        double[] actualArray = {1,2,4,67};
+
         double[] backwardActual = {10.2,454,6,5};
 
-        when(perceptronLayer2.backward(actualArray)).thenReturn(backwardActual);
+        double[] errorDelta = {-31.546, -63, 4, 66};
+
+        when(perceptronLayer2.backward(errorDelta)).thenReturn(backwardActual);
+
         when(perceptronLayer.backward(backwardActual)).thenReturn(any());
 
         neuralNetwork.addLayer(perceptronLayer);
         neuralNetwork.addLayer(perceptronLayer2);
 
-        neuralNetwork.backward(actualArray);
+        neuralNetwork.backward(actualArray,output);
 
     }
 }

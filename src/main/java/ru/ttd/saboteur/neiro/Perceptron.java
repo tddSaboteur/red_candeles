@@ -54,12 +54,17 @@ public class Perceptron {
         }
     }
 
-    public double[] backward(double actual) throws BackwardError {
+    public double[] backward(double deltaError) throws BackwardError {
         if (z == null){
             throw new BackwardError("Обратный проход возможен только после прямого!");
         }
-        double delta = activationFunction.derivative(z);
+        double delta = deltaError * activationFunction.derivative(z);
+
         double[] result = new double[weight.length-1];
+        //todo отступаем от bias
+        for (int i = 1; i < weight.length; i++) {
+            result[i-1] = weight[i] * delta;
+        }
 
         return result;
     }

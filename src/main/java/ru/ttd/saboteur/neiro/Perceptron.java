@@ -59,6 +59,8 @@ public class Perceptron {
             throw new BackwardError("Обратный проход возможен только после прямого!");
         }
         double delta = activationFunction.derivative(z);
-        return null;
+        double[] result = new double[weight.length-1];
+
+        return result;
     }
 }

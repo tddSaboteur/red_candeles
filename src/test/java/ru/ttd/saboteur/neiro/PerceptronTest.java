@@ -13,8 +13,7 @@ import ru.ttd.saboteur.neiro.activation.ActivationFunction;
 
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -98,5 +97,9 @@ public class PerceptronTest {
 
         double[] expectedWeights = {expectedBias,expectedW1, expectedW2};
         assertArrayEquals(expectedWeights, perceptron.getWeights());
+    }
+    @Test
+    void backwardTest_whenIsNoForward_shouldReturnError(){
+        assertThrows(BacwardError.class,()->perceptron.backward(0));
     }
 }

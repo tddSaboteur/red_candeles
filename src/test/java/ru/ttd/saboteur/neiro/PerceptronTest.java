@@ -119,4 +119,13 @@ public class PerceptronTest {
 
         verify(activationFunction).derivative(eq(actualWeightSum));
     }
+
+    @Test
+    void backwardTest_outputArraySizeShouldEqualsSignalArraySize() throws BackwardError {
+        int countSignal = 3;
+        perceptron.initWeights(countSignal);
+        perceptron.calculate(new double[]{1,1,1});
+        double [] res = perceptron.backward(0);
+        assertEquals(countSignal, res.length);
+    }
 }

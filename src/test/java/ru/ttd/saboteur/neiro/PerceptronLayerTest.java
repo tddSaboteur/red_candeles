@@ -46,35 +46,36 @@ public class PerceptronLayerTest {
     }
 
     @Test
-    void updateWeights(){
-        double[] error = {1,2,3};
+    void updateWeights() {
+        double[] error = {1, 2, 3};
         double learningRate = 0.01;
         when(perceptronFactory.createPerceptron()).thenReturn(perceptron);
 
-        perceptronLayer.updateWeights(dataSet,error, learningRate);
-        verify(perceptron).updateWeights(dataSet,error[0],learningRate);
-        verify(perceptron).updateWeights(dataSet,error[1],learningRate);
-        verify(perceptron).updateWeights(dataSet,error[2],learningRate);
+        perceptronLayer.updateWeights(dataSet, error, learningRate);
+        verify(perceptron).updateWeights(dataSet, error[0], learningRate);
+        verify(perceptron).updateWeights(dataSet, error[1], learningRate);
+        verify(perceptron).updateWeights(dataSet, error[2], learningRate);
 
     }
+
     @Test
-    void backward(){
+    void backward() {
 
-        double[] actual = {1,4,5};
+        double[] actual = {1, 4, 5};
 
-        double[] expected1 ={2,34,5};
-        double[] expected2 ={1,-1,0};
-        double[] expected3 ={4,3,1};
+        double[] expected1 = {2, 34, 5};
+        double[] expected2 = {1, -1, 0};
+        double[] expected3 = {4, 3, 1};
 
-        double[] actualResult = {7,36,6};
+        double[] actualResult = {7, 36, 6};
 
-        when(perceptronFactory.createPerceptron()).thenReturn(perceptron);
-        when(perceptronFactory.createPerceptron()).thenReturn(perceptron1);
-        when(perceptronFactory.createPerceptron()).thenReturn(perceptron2);
+        when(perceptronFactory.createPerceptron()).thenReturn(perceptron)
+                .thenReturn(perceptron1)
+                .thenReturn(perceptron2);
 
-        when(perceptron.backward(actual[0])).thenReturn(expected1);
-        when(perceptron.backward(actual[1])).thenReturn(expected2);
-        when(perceptron.backward(actual[2])).thenReturn(expected3);
+        when(perceptron.backward(eq(actual[0]))).thenReturn(expected1);
+        when(perceptron1.backward(eq(actual[1]))).thenReturn(expected2);
+        when(perceptron2.backward(eq(actual[2]))).thenReturn(expected3);
 
         double[] result = perceptronLayer.backward(actual);
         assertArrayEquals(result, actualResult);

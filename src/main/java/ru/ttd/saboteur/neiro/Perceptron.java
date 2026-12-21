@@ -50,4 +50,8 @@ public class Perceptron {
             weight[i+1] += deltaWeight * inputs[i];
         }
     }
+
+    public double[] backward(double actual) {
+        return null;
+    }
 }

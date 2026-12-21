@@ -42,6 +42,18 @@ public class PerceptronLayer {
     }
 
     public double[] backward(double[] actualArray) {
-        return null;
+        initPerceptronArray();
+        double[] result = new double[perceptrons.length];
+
+        for (int i = 0; i < actualArray.length; i++) {
+
+            double[] perceptronActual = perceptrons[i].backward(actualArray[i]);
+
+            for (int j = 0; j < perceptrons.length; j++) {
+                result[j] += perceptronActual[j];
+            }
+
+        }
+        return result;
     }
 }

@@ -1,10 +1,12 @@
 package ru.ttd.saboteur.neiro;
 
 import ru.ttd.saboteur.neiro.activation.ActivationFunction;
+import ru.ttd.saboteur.neiro.error.BackwardError;
 
 public class Perceptron {
     private double[] weight;
     private static final double bias = 1;
+    private Double z;
     private final WeightGenerator weightGenerator;
     private final ActivationFunction activationFunction;
 
@@ -51,7 +53,10 @@ public class Perceptron {
         }
     }
 
-    public double[] backward(double actual) {
+    public double[] backward(double actual) throws BackwardError {
+        if (z == null){
+            throw new BackwardError("Обратный проход возможен только после прямого!");
+        }
         return null;
     }
 }

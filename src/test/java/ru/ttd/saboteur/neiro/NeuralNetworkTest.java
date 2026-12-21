@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import ru.ttd.saboteur.neiro.error.BackwardError;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -36,7 +37,7 @@ public class NeuralNetworkTest {
         assertEquals(result,output);
     }
     @Test
-    void backward(){
+    void backward() throws BackwardError {
         double[] actualArray = {1,2,4,67,3};
         double[] backwardActual = {10.2,454,6,5};
 

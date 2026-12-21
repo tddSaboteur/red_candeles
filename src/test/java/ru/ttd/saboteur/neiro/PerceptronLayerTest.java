@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.ttd.saboteur.neiro.activation.PerceptronFactory;
+import ru.ttd.saboteur.neiro.error.BackwardError;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -59,7 +60,7 @@ public class PerceptronLayerTest {
     }
 
     @Test
-    void backward() {
+    void backward() throws BackwardError {
 
         double[] actual = {1, 4, 5};
 

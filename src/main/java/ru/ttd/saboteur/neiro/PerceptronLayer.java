@@ -1,6 +1,7 @@
 package ru.ttd.saboteur.neiro;
 
 import ru.ttd.saboteur.neiro.activation.PerceptronFactory;
+import ru.ttd.saboteur.neiro.error.BackwardError;
 
 public class PerceptronLayer {
     private final int countPerceptron;
@@ -41,7 +42,7 @@ public class PerceptronLayer {
         }
     }
 
-    public double[] backward(double[] actualArray) {
+    public double[] backward(double[] actualArray) throws BackwardError {
         initPerceptronArray();
         double[] result = new double[perceptrons.length];
 

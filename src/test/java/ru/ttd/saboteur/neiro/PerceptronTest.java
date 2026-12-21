@@ -10,6 +10,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.ttd.saboteur.neiro.activation.ActivationFunction;
+import ru.ttd.saboteur.neiro.error.BackwardError;
 
 import java.util.stream.Stream;
 
@@ -100,6 +101,6 @@ public class PerceptronTest {
     }
     @Test
     void backwardTest_whenIsNoForward_shouldReturnError(){
-        assertThrows(BacwardError.class,()->perceptron.backward(0));
+        assertThrows(BackwardError.class,()->perceptron.backward(0));
     }
 }
